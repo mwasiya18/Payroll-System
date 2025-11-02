@@ -1,5 +1,6 @@
 package gui;
 
+import dao.EmployeeDAO;
 import model.Employee;
 import utils.EmployeeData;
 
@@ -48,7 +49,7 @@ public class GeneratePayslipForm extends JFrame {
                 double da = Double.parseDouble(daField.getText());
                 double deduct = Double.parseDouble(deductField.getText());
 
-                Employee emp = EmployeeData.getEmployeeById(id);
+                Employee emp = EmployeeDAO.getEmployeeById(id);
                 if (emp == null) {
                     JOptionPane.showMessageDialog(this, "Employee not found.");
                     return;

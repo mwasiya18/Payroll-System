@@ -1,5 +1,6 @@
 package gui;
 
+import dao.EmployeeDAO;
 import model.Employee;
 import utils.EmployeeData;
 
@@ -26,7 +27,7 @@ public class EmployeeListFrame extends JFrame {
         String[] columns = {"ID", "Name", "Email", "Department", "Salary"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
-        List<Employee> employees = EmployeeData.getEmployees();
+        List<Employee> employees = EmployeeDAO.getAllEmployees();
         for (Employee emp : employees) {
             model.addRow(new Object[]{emp.id, emp.name, emp.email, emp.department, emp.salary});
         }

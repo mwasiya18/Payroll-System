@@ -1,5 +1,6 @@
 package gui;
 
+import dao.EmployeeDAO;
 import model.Employee;
 import utils.EmployeeData;
 
@@ -50,8 +51,7 @@ public class AddEmployeeForm extends JFrame {
                 double salary = Double.parseDouble(salaryField.getText());
 
                 Employee emp = new Employee(id, name, email, dept, salary);
-                EmployeeData.addEmployee(emp);
-
+                EmployeeDAO.addEmployee(emp);
                 JOptionPane.showMessageDialog(this, "Employee added successfully!");
                 dispose();
             } catch (Exception ex) {
